@@ -1,1 +1,12 @@
-[]
+[
+  {
+    "id": 1,
+    "nombre": "Dra. Laura M\u00E9ndez",
+    "cedula_profesional": "MED-10452",
+    "especialidad": "Medicina General",
+    "telefono": "8811-2233",
+    "correo": "laura.mendez@clinicavitali.cr",
+    "horario_consulta": "Lunes a Viernes 8:00 a.m. - 4:00 p.m.",
+    "estado": "Activo"
+  }
+]
