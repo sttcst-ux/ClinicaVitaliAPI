@@ -1,0 +1,14 @@
+[
+  {
+    "id": 1,
+    "nombre": "Carlos Rojas P\u00E9rez",
+    "cedula": "1-1456-0789",
+    "fecha_nacimiento": "1998-05-14T00:00:00",
+    "genero": "Masculino",
+    "direccion": "San Jos\u00E9, Montes de Oca",
+    "telefono": "8888-7777",
+    "correo": "carlos.rojas@correo.com",
+    "estado_clinico": "En observaci\u00F3n",
+    "fecha_registro": "2026-11-24T20:18:06.6191245-06:00"
+  }
+]
