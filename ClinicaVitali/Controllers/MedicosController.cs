@@ -1,9 +1,11 @@
 ﻿using ClinicaVitali.DTOs;
 using ClinicaVitali.Services.Interfaces;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Authorization;
 
 namespace ClinicaVitali.Controllers
 {
+    [Authorize]
     [ApiController]
     [Route("api/[controller]")]
     public class MedicosController : ControllerBase
