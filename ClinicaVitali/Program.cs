@@ -1,3 +1,4 @@
+using ClinicaVitali.Services.MySql;
 using ClinicaVitali.Services;
 using ClinicaVitali.Services.Interfaces;
 using ClinicaVitali.Auth;
@@ -9,10 +10,21 @@ var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers();
 
-builder.Services.AddSingleton<IJsonStorageService, JsonStorageService>();
-builder.Services.AddScoped<IPacienteService, PacienteService>();
-builder.Services.AddScoped<IMedicoService, MedicoService>();
-builder.Services.AddScoped<ICitaMedicaService, CitaMedicaService>();
+var storageProvider = builder.Configuration["StorageProvider"] ?? "JSON";
+
+if (storageProvider.Equals("MySQL", StringComparison.OrdinalIgnoreCase))
+{
+    builder.Services.AddScoped<IPacienteService, MySqlPacienteService>();
+    builder.Services.AddScoped<IMedicoService, MySqlMedicoService>();
+    builder.Services.AddScoped<ICitaMedicaService, MySqlCitaMedicaService>();
+}
+else
+{
+    builder.Services.AddSingleton<IJsonStorageService, JsonStorageService>();
+    builder.Services.AddScoped<IPacienteService, PacienteService>();
+    builder.Services.AddScoped<IMedicoService, MedicoService>();
+    builder.Services.AddScoped<ICitaMedicaService, CitaMedicaService>();
+}
 builder.Services.AddAuthentication("BasicAuthentication")
     .AddScheme<AuthenticationSchemeOptions, BasicAuthenticationHandler>("BasicAuthentication", null);
 builder.Services.AddAuthorization();
